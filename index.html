@@ -1,885 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0e14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>CyberPocket Lab</title>
-  <style>
-    :root {
-      --bg: #0a0e14;
-      --bg-elevated: #111822;
-      --bg-card: #151e2b;
-      --bg-input: #0d131c;
-      --border: #233145;
-      --border-strong: #324663;
-      --text: #e6edf3;
-      --text-muted: #8b9bb4;
-      --text-dim: #5c6e87;
-      --accent: #00e5a3;
-      --accent-soft: rgba(0, 229, 163, 0.12);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.12);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --danger: #fb7185;
-      --danger-soft: rgba(251, 113, 133, 0.14);
-      --purple: #a78bfa;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #06090d;
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.45;
-      overflow: hidden;
-    }
-
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-width: 620px;
-      margin: 0 auto;
-      background: var(--bg);
-      border-left: 1px solid #16202e;
-      border-right: 1px solid #16202e;
-      position: relative;
-    }
-
-    /* Header */
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-      z-index: 10;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .brand-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(0, 229, 163, 0.2), rgba(56, 189, 248, 0.2));
-      border: 1px solid var(--accent);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      box-shadow: 0 0 12px rgba(0, 229, 163, 0.15);
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: var(--mono);
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pill-accent {
-      border-color: rgba(0, 229, 163, 0.35);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .dot-live {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 6px var(--accent);
-    }
-
-    /* Main Content & Tabs */
-    .main-viewport {
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tab-panel {
-      display: none;
-      flex: 1;
-      min-height: 0;
-      flex-direction: column;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    .scroll-panel {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 14px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
-      flex-shrink: 0;
-      z-index: 20;
-    }
-
-    .nav-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 10px 6px 9px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-      min-height: 58px;
-      transition: color 0.15s ease;
-    }
-
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke-width: 1.9;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-    }
-
-    .nav-btn.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 22%;
-      right: 22%;
-      height: 2.5px;
-      background: var(--accent);
-      border-radius: 0 0 4px 4px;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: 6px;
-      right: calc(50% - 26px);
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 0 5px;
-      border-radius: 999px;
-      line-height: 15px;
-    }
-
-    /* Common UI */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 13px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #04130d;
-      font-weight: 700;
-    }
-
-    .btn-cyan {
-      background: var(--cyan-soft);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--cyan);
-    }
-
-    .btn-amber {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: var(--amber);
-    }
-
-    .btn-sm {
-      min-height: 32px;
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    .input, .textarea {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-family: var(--mono);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .input:focus, .textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .textarea {
-      resize: vertical;
-      min-height: 82px;
-      line-height: 1.5;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
-
-    .mono {
-      font-family: var(--mono);
-    }
-
-    /* ================= TAB 1: TERMINAL ================= */
-    .term-output {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 12px;
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.5;
-      background: #070b10;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .term-entry {
-      margin-bottom: 10px;
-      word-break: break-word;
-    }
-
-    .term-cmd-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: baseline;
-    }
-
-    .prompt-user {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .prompt-path {
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    .prompt-cmd {
-      color: #ffffff;
-    }
-
-    .term-body {
-      margin-top: 4px;
-      white-space: pre-wrap;
-      color: #cfd9e6;
-    }
-
-    .term-err {
-      color: var(--danger);
-    }
-
-    .term-ok {
-      color: var(--accent);
-    }
-
-    .term-info {
-      color: var(--cyan);
-    }
-
-    .term-warn {
-      color: var(--amber);
-    }
-
-    .term-dir {
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .term-locked {
-      color: var(--danger);
-    }
-
-    .term-hl {
-      background: rgba(245, 158, 11, 0.28);
-      color: #fde68a;
-      border-radius: 3px;
-      padding: 0 2px;
-    }
-
-    .term-copy-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 4px;
-    }
-
-    .quick-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 8px 10px;
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-
-    .quick-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .q-chip {
-      appearance: none;
-      flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .q-chip:active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .q-chip.q-exec {
-      border-color: rgba(0, 229, 163, 0.35);
-      color: var(--accent);
-    }
-
-    .term-input-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--bg-input);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .term-prompt-mini {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .term-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 14px;
-      padding: 8px 2px;
-      outline: none;
-    }
-
-    .hist-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      appearance: none;
-      width: 34px;
-      height: 36px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .icon-btn:active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ================= TAB 2: CRYPTO ================= */
-    .seg-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .seg-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      padding: 9px 4px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 40px;
-      text-align: center;
-    }
-
-    .seg-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .toggle-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .toggle-pill {
-      flex: 1;
-      min-width: 110px;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toggle-pill.active {
-      border-color: var(--cyan);
-      background: var(--cyan-soft);
-      color: var(--cyan);
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 8px 0;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      height: 28px;
-      cursor: pointer;
-    }
-
-    .crypto-output-box {
-      background: #070b10;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      font-family: var(--mono);
-      font-size: 13.5px;
-      color: var(--accent);
-      word-break: break-all;
-      white-space: pre-wrap;
-      min-height: 48px;
-    }
-
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .step-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    .step-caesar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .char-box {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 44px;
-      padding: 4px 6px;
-      border-radius: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-    }
-
-    .char-big {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .char-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .step-arrow {
-      color: var(--cyan);
-      font-size: 11px;
-      text-align: center;
-      flex: 1;
-    }
-
-    .bit-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin-top: 4px;
-    }
-
-    .bit-tag {
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      font-size: 11.5px;
-    }
-
-    .bf-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 300px;
-      overflow-y: auto;
-      margin-top: 10px;
-    }
-
-    .bf-row {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .bf-row.bf-best {
-      border-color: var(--accent);
-      background: rgba(0, 229, 163, 0.08);
-    }
-
-    .bf-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      color: var(--text-muted);
-    }
-
-    /* ================= TAB 3: CTF & NOTES ================= */
-    .progress-track {
-      height: 10px;
-      background: var(--bg-input);
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin: 8px 0 6px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--accent));
-      transition: width 0.3s ease;
-    }
-
-    .flag-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .feedback-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .feedback-box.ok {
-      display: block;
-      background: var(--accent-soft);
-      border: 1px solid rgba(0, 229, 163, 0.4);
-      color: var(--accent);
-    }
-
-    .feedback-box.err {
-      display: block;
-      background: var(--danger-soft);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: var(--danger);
-    }
-
-    .mission-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .mission-card.solved {
-      border-color: rgba(0, 229, 163, 0.45);
-      background: linear-gradient(180deg, rgba(0, 229, 163, 0.06), var(--bg-card));
-    }
-
-    .mission-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .mission-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .mission-tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .mission-tag.done {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .mission-desc {
-      margin: 7px 0 9px;
-      font-size: 13px;
-      color: #c4d0df;
-    }
-
-    .hint-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fcd34d;
-      font-size: 12.5px;
-      display: none;
-    }
-
-    .hint-box.open {
-      display: block;
-    }
-
-    .notes-area {
-      min-height: 150px;
-      font-family: var(--mono);
-      font-size: 13px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: calc(74px + var(--safe-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      background: #1a2636;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CyberPocket Lab</title>
+<style>
+  :root { --bg:#0b0f14; --card:#131a22; --border:#23303d; --accent:#00e676; --text:#e6edf3; --muted:#8b949e; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:monospace; }
+  body { background:var(--bg); color:var(--text); height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  header { padding:10px 14px; background:var(--card); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .badge { font-size:11px; padding:4px 8px; border-radius:12px; border:1px solid var(--accent); color:var(--accent); }
+  main { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; }
+  .tab { display:none; flex:1; flex-direction:column; }
+  .tab.active { display:flex; }
+  #term-out { flex:1; overflow-y:auto; font-size:13px; line-height:1.5; white-space:pre-wrap; padding-bottom:8px; }
+  .cmd-line { color:var(--accent); margin-top:6px; }
+  .quick-bar { display:flex; gap:6px; overflow-x:auto; padding:6px 0; border-top:1px solid var(--border); }
+  .qbtn { background:var(--card); color:var(--accent); border:1px solid var(--border); padding:6px 10px; border-radius:6px; font-size:12px; white-space:nowrap; }
+  .input-row { display:flex; gap:6px; padding-top:4px; }
+  input, textarea, select { background:var(--card); color:var(--text); border:1px solid var(--border); padding:10px; border-radius:6px; font-size:14px; width:100%; }
+  button.run { background:var(--accent); color:#000; font-weight:bold; border:none; padding:0 16px; border-radius:6px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .step-box { background:#080b0f; padding:8px; border-radius:6px; font-size:12px; color:#7ee787; margin-top:8px; word-break:break-all; }
+  nav { display:flex; background:var(--card); border-top:1px solid var(--border); }
+  nav button { flex:1; background:none; border:none; color:var(--muted); padding:12px 4px; font-size:13px; font-weight:bold; }
+  nav button.active { color:var(--accent); border-top:2px solid var(--accent); }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-logo">&gt;_</div>
-        <div>
-          <div class="brand-title">CyberPocket Lab</div>
-          <div class="brand-sub">Mobile Security Sandbox</div>
-        </div>
-      </div>
-      <div class="header-badges">
-        <span class="pill" title="Works offline via localStorage">
-          <span class="dot-live"></span> OFFLINE
-        </span>
-        <span class="pill pill-accent" id="header-score">0/5 CTF</span>
-      </div>
-    </header>
+<header>
+  <div><strong style="color:var(--accent)">&gt;_ CyberPocket Lab</strong><div style="font-size:11px;color:var(--muted)">Mobile Security Sandbox</div></div>
+  <div class="badge" id="ctf-score">0/5 CTF</div>
+</header>
 
-    <!-- Main Viewport -->
-    <main class="main-viewport">
-      <!-- TAB 1: TERMINAL SIMULATOR -->
-      <section id="tab-terminal" class="tab-panel active" aria-label="Terminal Simulator">
-        <div id="term-output" class="term-output"></div>
+<main>
+  <!-- TAB 1: TERMINAL -->
+  <section id="tab-term" class="tab active">
+    <div id="term-out">Welcome to CyberPocket OS v1.0
+Type 'help' or tap a quick command below.
+----------------------------------------</div>
+    <div class="quick-bar">
+      <button class="qbtn" onclick="runCmd('help')">help</button>
+      <button class="qbtn" onclick="runCmd('ls -la')">ls -la</button>
+      <button class="qbtn" onclick="fillCmd('cd ')">cd</button>
+      <button class="qbtn" onclick="fillCmd('cat ')">cat</button>
+      <button class="qbtn" onclick="runCmd('nmap 192.168.1.1')">nmap</button>
+      <button class="qbtn" onclick="runCmd('clear')">clear</button>
+    </div>
+    <div class="input-row">
+      <input id="term-in" placeholder="student@cyber:~$ enter command" onkeydown="if(event.key==='Enter')submitCmd()">
+      <button class="run" onclick="submitCmd()">Run</button>
+    </div>
+  </section>
 
-        <!-- Quick-Tap Touch Command Bar -->
-        <div class="quick-bar" aria-label="Quick terminal commands">
-          <button type="button" class="q-chip q-exec" data-cmd="ls -la" data-mode="exec-if-empty">ls -la</button>
-          <button type="button" class="q-chip" data-cmd="cat " data-mode="insert">cat </button>
-          <button type="button" class="q-chip" data-cmd="grep " data-mode="insert">grep </button>
-          <button type="button" class="q-chip" data-cmd="../" data-mode="insert">../</button>
-          <button type="button" class="q-chip q-exec" data-cmd="clear" data-mode="exec">clear</button>
-          <button type="button" class="q-chip" data-cmd="chmod +r " data-mode="insert">chmod +r </button>
-          <button type="button" class="q-chip q-exec" data-cmd="nmap 192.168.1.1" data-mode="exec-if-empty">nmap 192.168.1.1</button>
-          <button type="button" class="q-chip" data-cmd="cd " data-mode="insert">cd </
+  <!-- TAB 2: CRYPTOGRAPHY -->
+  <section id="tab-crypto" class="tab">
+    <div class="card">
+      <label style="font-size:12px;color:var(--muted)">Input Text</label>
+      <input id="c-in" value="HELLO BCA" oninput="updateCrypto()" style="margin:6px 0">
+      <select id="c-mode" onchange="updateCrypto()">
+        <option value="caesar">Caesar Cipher (Shift)</option>
+        <option value="base64">Base64 Encode / Decode</option>
+        <option value="xor">XOR Cipher (Key: K)</option>
+        <option value="sha256">SHA-256 Cryptographic Hash</option>
+      </select>
+      <div id="shift-wrap" style="margin-top:8px">
+        <span style="font-size:12px">Shift: <strong id="shift-val">3</strong></span>
+        <input type="range" id="c-shift" min="1" max="25" value="3" oninput="updateCrypto()">
+      </div>
+      <div class="step-box" id="c-out"></div>
+      <div class="step-box" id="c-steps" style="color:var(--muted)"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CTF & NOTES -->
+  <section id="tab-ctf" class="tab">
+    <div class="card">
+      <strong style="color:var(--accent)">Mini-CTF Missions</strong>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0">1. Hidden file in /home/student<br>2. Secret note in /secret/flag.txt<br>3. Decode Base64: RkxBR3tiYXNlNjRfaXNfbm90X2VuY3J5cHRpb259<br>4. Crack Caesar (+3): IODJ{fhdvdu_flskhu}<br>5. Scan target IP with nmap</p>
+      <div class="input-row">
+        <input id="flag-in" placeholder="FLAG{...}">
+        <button class="run" onclick="checkFlag()">Verify</button>
+      </div>
+      <div id="flag-msg" style="font-size:12px;margin-top:6px"></div>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <strong style="color:var(--accent);margin-bottom:6px">My Offline Cyber Notes</strong>
+      <textarea id="notes" style="flex:1;resize:none" placeholder="Write exam & lab notes here (auto-saved)..." oninput="localStorage.setItem('cp_notes',this.value)"></textarea>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="switchTab('term',this)">&gt;_ Terminal</button>
+  <button onclick="switchTab('crypto',this)">🔐 Crypto</button>
+  <button onclick="switchTab('ctf',this)">🚩 CTF &amp; Notes</button>
+</nav>
+
+<script>
+const fs = {
+  '/home/student': { 'readme.txt': 'Try checking hidden files with ls -la', '.hidden_key': 'FLAG{hidden_files_found}' },
+  '/secret': { 'flag.txt': 'FLAG{linux_cli_master}' },
+  '/var/log': { 'auth.log': 'Failed password for root from 10.0.0.5' }
+};
+let cwd = '/home/student';
+const validFlags = ['FLAG{hidden_files_found}','FLAG{linux_cli_master}','FLAG{base64_is_not_encryption}','FLAG{caesar_cipher}','FLAG{port_22_ssh_open}'];
+let solved = JSON.parse(localStorage.getItem('cp_solved')||'[]');
+
+function switchTab(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='crypto') updateCrypto();
+}
+function print(txt, isCmd){
+  const out = document.getElementById('term-out');
+  out.innerHTML += `\n<span class="${isCmd?'cmd-line':''}">${txt}</span>`;
+  out.scrollTop = out.scrollHeight;
+}
+function fillCmd(c){ const i=document.getElementById('term-in'); i.value=c; i.focus(); }
+function submitCmd(){ const i=document.getElementById('term-in'); if(i.value.trim()){ runCmd(i.value.trim()); i.value=''; } }
+function runCmd(raw){
+  print(`student@cyber:${cwd}$ ${raw}`, true);
+  const [cmd, arg] = raw.split(' ');
+  if(cmd==='clear'){ document.getElementById('term-out').innerHTML=''; return; }
+  if(cmd==='help') return print('Commands: help, pwd, ls, ls -la, cd <dir>, cat <file>, nmap 192.168.1.1, clear');
+  if(cmd==='pwd') return print(cwd);
+  if(cmd==='ls'){
+    if(cwd==='/') return print('home  secret  var');
+    const files = Object.keys(fs[cwd]||{}).filter(f=>arg==='-la'||!f.startsWith('.'));
+    return print(files.join('  ') || '(empty)');
+  }
+  if(cmd==='cd'){
+    if(!arg || arg==='~') cwd='/home/student';
+    else if(arg==='..') cwd='/';
+    else if(fs[arg]) cwd=arg;
+    else if(fs[cwd+'/'+arg]) cwd=cwd+'/'+arg;
+    else print('cd: no such directory');
+    return;
+  }
+  if(cmd==='cat'){
+    const dir = fs[cwd]||{};
+    return print(dir[arg] || 'cat: file not found');
+  }
+  if(cmd==='nmap') return print('PORT   STATE SERVICE\n22/tcp open  ssh -> FLAG{port_22_ssh_open}\n80/tcp open  http');
+  print(`bash: ${cmd}: command not found`);
+}
+async function updateCrypto(){
+  const txt = document.getElementById('c-in').value;
+  const mode = document.getElementById('c-mode').value;
+  const shift = +document.getElementById('c-shift').value;
+  document.getElementById('shift-val').innerText = shift;
+  document.getElementById('shift-wrap').style.display = mode==='caesar'?'block':'none';
+  if(mode==='caesar'){
+    let steps=[], res='';
+    for(let ch of txt){
+      let c = ch.charCodeAt(0);
+      if(c>=65&&c<=90){ let n=((c-65+shift)%26)+65; res+=String.fromCharCode(n); steps.push(`${ch}->${String.fromCharCode(n)}`); }
+      else if(c>=97&&c<=122){ let n=((c-97+shift)%26)+97; res+=String.fromCharCode(n); steps.push(`${ch}->${String.fromCharCode(n)}`); }
+      else res+=ch;
+    }
+    document.getElementById('c-out').innerText = 'Output: ' + res;
+    document.getElementById('c-steps').innerText = 'Step-by-Step: ' + steps.join(' | ');
+  } else if(mode==='base64'){
+    const enc = btoa(unescape(encodeURIComponent(txt)));
+    document.getElementById('c-out').innerText = 'Base64: ' + enc;
+    document.getElementById('c-steps').innerText = 'ASCII Bytes -> 6-bit Base64 groups';
+  } else if(mode==='xor'){
+    let res='', steps=[];
+    for(let i=0;i<txt.length;i++){ let x=txt.charCodeAt(i)^75; res+=x.toString(16).padStart(2,'0')+' '; steps.push(`${txt[i]}(${txt.charCodeAt(i)})^K(75)=0x${x.toString(16)}`); }
+    document.getElementById('c-out').innerText = 'Hex Output: ' + res;
+    document.getElementById('c-steps').innerText = steps.slice(0,5).join(' | ');
+  } else if(mode==='sha256'){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    const hex = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    document.getElementById('c-out').innerText = 'SHA-256 (256-bit): ' + hex;
+    document.getElementById('c-steps').innerText = 'One-way hash: changing 1 letter changes ~50% of bits (Avalanche Effect).';
+  }
+}
+function checkFlag(){
+  const val = document.getElementById('flag-in').value.trim();
+  const msg = document.getElementById('flag-msg');
+  if(validFlags.includes(val)){
+    if(!solved.includes(val)){ solved.push(val); localStorage.setItem('cp_solved',JSON.stringify(solved)); }
+    msg.style.color='var(--accent)'; msg.innerText='Correct Flag Captured!';
+    updateScore();
+  } else { msg.style.color='#ff5252'; msg.innerText='Invalid flag. Check formatting FLAG{...}'; }
+}
+function updateScore(){ document.getElementById('ctf-score').innerText = `${solved.length}/5 CTF`; }
+document.getElementById('notes').value = localStorage.getItem('cp_notes')||'';
+updateScore();
+</script>
+</body>
+</html>
